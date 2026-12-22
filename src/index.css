@@ -1,0 +1,124 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (deal 3/3, seed parcel-property-search-real-estate-9df5·1188e7ee·2026-12-22·r0)
+ * nav: top bar, wordmark, three destinations, bell, account · signature: the results ledger beside the map, each row a listing with its price in tabular figures · states: loading, empty, error, full · dose: white
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: V, plastic and grain dropped (brief forbids gradients); flat paper, one green */
+/* waive 1: shadcn base-nova primitives keep their own radii and sizing; theme radius mapped through --radius */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+@import "./styles/tokens.css";
+@import "./styles/base.css" layer(base);
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --color-paper-white: oklch(99.4% 0.004 88);
+  --color-chart-line: var(--color-accent);
+  --color-map-pin: var(--color-ink);
+  --shadow-pin: 0 1px 2px oklch(30% 0.03 165 / 0.12);
+  --thumb-1: var(--color-paper-2); --thumb-2: var(--color-paper-3);
+  --thumb-3: oklch(95% 0.012 88); --thumb-4: oklch(94% 0.018 120);
+
+  /* shadcn variables, mapped to Dose */
+  --radius: var(--radius-input);
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper-white);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper-white);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-accent);
+  --primary-foreground: var(--color-accent-ink);
+  --secondary: var(--color-paper-2);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-paper-2);
+  --muted-foreground: var(--color-muted);
+  --accent: var(--color-paper-3);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-error);
+  --border: var(--color-rule);
+  --input: var(--color-rule);
+  --ring: var(--color-focus);
+  --chart-1: var(--color-accent);
+  --chart-2: var(--color-ink-2);
+  --chart-3: var(--color-muted);
+  --chart-4: var(--color-accent-soft);
+  --chart-5: var(--color-rule);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-outlier);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-paper-3: var(--color-paper-3);
+  --color-rule: var(--color-rule);
+  --color-brand: var(--color-accent);
+  --color-brand-deep: var(--color-accent-deep);
+  --color-brand-soft: var(--color-accent-soft);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius-card);
+  --radius-2xl: var(--radius-card);
+}
+
+/* The page container: Tailwind has its own .container, so ours has a separate name. */
+@layer components {
+  .page { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+  h1, h2, h3 { font-family: var(--font-display); }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  [data-slot="button"]:active:not(:disabled) { transform: translateY(1px); }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+/* Schibsted's tabular comma and point are wide; display figures stay proportional. */
+.font-heading.tabular { font-variant-numeric: lining-nums proportional-nums; }
+.mono { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+
+/* Leaflet sits on the paper, quietly */
+.leaflet-container { font-family: var(--font-body); background: var(--color-paper-2); border-radius: var(--radius-card); }
+.leaflet-control-attribution { font-size: var(--text-xs); }
+.leaflet-tile-pane { filter: saturate(0.2) contrast(0.92) brightness(1.04); }
+.price-pin {
+  background: var(--color-paper-white); color: var(--color-ink); border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill); padding: var(--space-3xs) var(--space-xs); font: 500 12px/1.4 var(--font-body);
+  font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: var(--shadow-pin);
+  transform: translate(-50%, -50%); width: max-content;
+}
+.price-pin[data-active="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
