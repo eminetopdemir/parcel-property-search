@@ -4,7 +4,7 @@ A property search app built on React 18, TypeScript, Vite, Tailwind, shadcn/ui a
 
 It shows how to keep search fast and API costs low when listing data comes from a paid third-party provider. Parcel syncs only changed records every 15 minutes, answers searches from indexed Postgres tables, and caches popular results for 60 seconds. A panel on screen shows the query time, the cache result and the provider calls saved.
 
-Live demo: `<added after deployment>`
+Live demo: https://parcel-property-search.vercel.app
 
 ## What it does
 
